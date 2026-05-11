@@ -1,0 +1,11 @@
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-oracledb>=2.0.0
+pyyaml>=6.0
+pyotp>=2.9.0
+pandas>=2.2.0
+pandas-ta>=0.3.14b
+py5paisa>=1.0.0
+gunicorn>=22.0.0
+
+
