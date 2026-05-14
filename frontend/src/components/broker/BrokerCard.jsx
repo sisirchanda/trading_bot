@@ -1,10 +1,7 @@
-function BrokerCard({
-  broker,
-  selected,
-  onSelect,
-}) {
+function BrokerCard({ broker, selected, onSelect }) {
   return (
     <button
+      type="button"
       onClick={() => onSelect(broker)}
       className={`
         p-4 rounded-2xl border transition-all capitalize
@@ -19,5 +16,4 @@ function BrokerCard({
 }
 
 export default BrokerCard
-
 

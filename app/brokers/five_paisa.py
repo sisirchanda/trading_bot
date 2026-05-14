@@ -147,18 +147,26 @@ class FivePaisaBroker(Broker):
         
         return self.client.squareoff_all()
 
+    def download_and_save_scrips(self):
+        try:
+            print("Fetching scrip master from 5paisa...")
+            scrips_df = self.client.get_scrips()
+        except Exception as e:
+            print(f"An error occurred while saving scrips: {e}")
+
     def get_historical_data(self, symbol, from_date=None, to_date=None):
         
-        interval = self.config.get("HISTORICAL_INTERVAL", "1m")
+        interval = self.config.get("HISTORICAL_INTERVAL", "5m")
         days = self.config.get("LOOKBACK_DAYS", 30)
-        code     = self.get_scrip_code(symbol)
+        #code     = self.get_scrip_code(symbol)
         to_date = to_date or datetime.now().strftime('%Y-%m-%d')
         from_date = from_date or (datetime.now() - pd.Timedelta(days=days)).strftime('%Y-%m-%d')
 
         standard_cols = ['datetime', 'open', 'high', 'low', 'close', 'volume']
 
         try:
-            df = self.client.historical_data("N", "C", code, interval, from_date, to_date)
+            print(f"parameters passed to 5paisa historical_data: Exch=N, ExchangeSegment=C, ScripCode=2885, interval={interval}, From={from_date}, To={to_date}")
+            df = self.client.historical_data("N", "C", 2885, interval, from_date, to_date)
 
             if df is not None and not df.empty:
                 df = df.rename(columns={
